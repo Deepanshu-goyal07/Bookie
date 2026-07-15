@@ -1,5 +1,5 @@
 import React from 'react'
-import Login from './Login';
+import Login from '../pages/Login';
 
 const Footer = () => {
     return (
@@ -7,10 +7,7 @@ const Footer = () => {
             < hr/>
             <footer className=" footer footer-horizontal footer-center text-base-content rounded p-10 dark:bg-slate-900 dark:text-white">
                 <nav className="grid grid-flow-col gap-4">
-                    <a className="link link-hover">About us</a>
-                    <a className="link link-hover">Contact</a>
-                    <a className="link link-hover">Jobs</a>
-                    <a className="link link-hover">Press kit</a>
+
                 </nav>
                 <nav>
                     <div className="grid grid-flow-col gap-4">

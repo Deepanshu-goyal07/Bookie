@@ -1,67 +1,53 @@
-import React from "react";
-import list from "../../public/list.json";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
-import Cards from "./Cards";
+import React, { useEffect, useState } from "react";
+import Cards from "../components/Cards";
+import axios from "axios";
+import { API_URL } from "../config.js";
 
-function Freebook() {
-  const filterData = list.filter((data) => data.category.toLowerCase() === "free");
+function Home() {
+  const [freeBooks, setFreeBooks] = useState([]);
 
-  var settings = {
-    dots: true,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 4,
-    initialSlide: 0,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          infinite: true,
-          dots: true,
-        },
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
+  useEffect(() => {
+    const fetchFreeBooks = async () => {
+      try {
+        const response = await axios.get(`${API_URL}/api/books`);
+        
+        // free books only
+        const filtered = response.data.filter(
+          (book) =>
+            book.category &&
+            book.category.toLowerCase().trim() === "free"
+        );
+
+        setFreeBooks(filtered);
+      } catch (error) {
+        console.error("Error fetching free books:", error);
+      }
+    };
+
+    fetchFreeBooks();
+  }, []);
 
   return (
-    <>
-      <div className="max-w-screen-2xl container mx-auto md:px-20 px-4">
-        <h1 className="font-semibold text-xl pb-2">Free Books!</h1>
-        <p className="pb-8">
-          Explore a collection of handpicked free books to boost your creativity
-          and imagination.
-        </p>
-      </div>
+    <div className="max-w-screen-2xl container mx-auto md:px-20 px-4 mt-20">
+      <h1 className="font-semibold text-3xl pb-2 text-center text-pink-600">
+        Free Books 📚
+      </h1>
+      <p className="pb-8 text-center text-gray-600">
+        Explore our exclusive collection of <span className="text-pink-500">Free Books</span> and start reading today!
+      </p>
 
-      <div className="px-4">
-        <Slider {...settings}>
-          {filterData.map((item) => (
-            <Cards item={item} key={item.id} />
-          ))}
-        </Slider>
+      {/* ✅ Display filtered books */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        {freeBooks.length > 0 ? (
+          freeBooks.map((item) => <Cards key={item._id} item={item} />)
+        ) : (
+          <p className="text-center text-gray-500 col-span-4">
+            No free books available right now.
+          </p>
+        )}
       </div>
-    </>
+    </div>
   );
 }
 
-export default Freebook;
+export default Home;

@@ -9,8 +9,8 @@ function Banner() {
         <div className="w-full md:w-1/2 mt-28 md:mt-32 space-y-10">
           <div className="space-y-6">
             <h1 className="text-4xl font-bold leading-snug">
-              Hello, Welcome here to learn something{" "}
-              <span className="text-pink-500">new instances!!</span>
+              Hello, explorer!{" "}
+              <span className="text-pink-500">Ready to learn something brilliant today ?</span>
             </h1>
 
             <p className="text-lg text-gray-600">
